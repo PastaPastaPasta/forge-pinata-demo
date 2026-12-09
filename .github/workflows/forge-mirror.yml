@@ -1,0 +1,23 @@
+# Mirrors github.com/PastaPastaPasta/forge-pinata-demo into Dash Forge testnet, packs on Pinata (no IPFS node).
+name: Forge mirror
+on:
+  workflow_dispatch:
+concurrency: { group: forge-mirror, cancel-in-progress: false }
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions: { contents: read, issues: read, pull-requests: read }
+    steps:
+      - uses: PastaPastaPasta/dash-forge/action@044bae279b671df5a958c9eef3470378e6d3d81f
+        with:
+          repo: 'dash://CnEZ2xeVqpmjkQ7eLoFcpRwgBrHbgbSZygUp47etPQSY/forge-pinata-demo'
+          network: testnet
+          sync: code
+          storage-kind: ipfs-pinata
+          cost-cap: '0.85'
+          install: source
+        env:
+          DASH_FORGE_KEY: ${{ secrets.DASH_FORGE_KEY }}
+          PINATA_JWT: ${{ secrets.PINATA_JWT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
